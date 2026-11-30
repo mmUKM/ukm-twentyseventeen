@@ -4,7 +4,7 @@ Tags: ukm, hybrid-theme, block-editor, full-site-editing, custom-post-types, uik
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 8.0
-Stable tag: 2026.1106
+Stable tag: 2026.1130
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,10 @@ Tema menyediakan beberapa kawasan widget dinamik:
 * **Footer (Kolum 1, 2, 3)**: Alamat, pautan pantas, dan senarai pautan rujukan.
 
 == Changelog ==
+
+= 2026.1130 =
+* Kemas kini susun atur footer 3 lajur berasaskan Customizer (`footer.php`, `inc/customizer.php`).
+* Penambahan kawalan paparan harga, butang tindakan, dan saiz tajuk pada templat arkib serta taksonomi penerbitan (`template-parts/archive/publication.php`, `template-parts/taxonomy/pubcat.php`).
 
 = 2026.1106 =
 * Integrasi paparan bxSlider pada hero slider laman hadapan (index.php) berserta kawalan penyesuai tema (customizer) untuk paparan caption.

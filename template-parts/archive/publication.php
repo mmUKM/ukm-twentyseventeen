@@ -34,7 +34,12 @@ get_header(); ?>
             'order'          => 'DESC',
         ) );
 
-        if ( $publication_query->have_posts() ) : ?>
+        if ( $publication_query->have_posts() ) :
+            $show_price  = get_theme_mod( 'ukmtheme_publication_show_price', 1 );
+            $show_button = get_theme_mod( 'ukmtheme_publication_show_button', 1 );
+            $title_size  = absint( get_theme_mod( 'ukmtheme_publication_title_size', 17 ) );
+            $title_style = ( $title_size > 0 ) ? ' style="font-size: ' . $title_size . 'px;"' : '';
+            ?>
             <div class="uk-child-width-1-3@m uk-child-width-1-2@s uk-grid-match uk-grid-medium" uk-grid>
                 <?php while ( $publication_query->have_posts() ) : $publication_query->the_post();
                     $pub_cover = get_post_meta( get_the_ID(), 'ut_publication_cover', true );
@@ -71,25 +76,27 @@ get_header(); ?>
                                     </p>
                                 <?php endif; ?>
 
-                                <h3 class="uk-card-title uk-margin-remove-top uk-margin-small-bottom publication-card-title">
+                                <h3 class="uk-card-title uk-margin-remove-top uk-margin-small-bottom publication-card-title"<?php echo $title_style; ?>>
                                     <a class="uk-link-heading" href="<?php echo esc_url( get_permalink() ); ?>" title="<?php the_title_attribute(); ?>">
                                         <?php the_title(); ?>
                                     </a>
                                 </h3>
 
-                                <?php if ( ! empty( $price ) ) : ?>
+                                <?php if ( $show_price && ! empty( $price ) ) : ?>
                                     <div class="publication-card-price uk-margin-small-bottom">
                                         <span class="uk-text-bold uk-text-primary"><?php echo esc_html( $price ); ?></span>
                                     </div>
                                 <?php endif; ?>
 
-                                <!-- Butang Dapatkan (pautan ke halaman single publication) -->
-                                <div class="uk-margin-auto-top uk-margin-small-top publication-card-action">
-                                    <a href="<?php echo esc_url( get_permalink() ); ?>" class="uk-button uk-button-primary uk-button-small uk-width-1-1 uk-border-rounded publication-btn-get">
-                                        <?php echo esc_html( $btn_label ); ?>
-                                        <span uk-icon="icon: arrow-right; ratio: 0.8" class="uk-margin-small-left"></span>
-                                    </a>
-                                </div>
+                                <?php if ( $show_button ) : ?>
+                                    <!-- Butang Dapatkan (pautan ke halaman single publication) -->
+                                    <div class="uk-margin-auto-top uk-margin-small-top publication-card-action">
+                                        <a href="<?php echo esc_url( get_permalink() ); ?>" class="uk-button uk-button-primary uk-button-small uk-width-1-1 uk-border-rounded publication-btn-get">
+                                            <?php echo esc_html( $btn_label ); ?>
+                                            <span uk-icon="icon: arrow-right; ratio: 0.8" class="uk-margin-small-left"></span>
+                                        </a>
+                                    </div>
+                                <?php endif; ?>
                             </div>
 
                         </article>

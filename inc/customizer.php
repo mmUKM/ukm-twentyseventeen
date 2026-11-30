@@ -11,6 +11,91 @@
  * 04. Social Media Links
  */
 
+/**
+ * Default links for Footer Column 2 (Pautan Pantas).
+ */
+function ukmtheme_get_default_footer_col2_links() {
+    return implode( "\n", array(
+        'Portal Rasmi UKM | https://www.ukm.my',
+        'Portal e-Pelajar UKM | https://portal.ukm.my',
+        'Sistem Maklumat Pelajar (SMPWeb) | https://smpweb.ukm.my',
+        'Direktori Warga UKM | https://www.ukm.my/direktori',
+        'Perpustakaan Tun Seri Lanang (PTSL) | https://www.ukm.my/ptsl',
+        'UKM Webmail | https://mail.ukm.edu.my',
+    ) );
+}
+
+/**
+ * Default links for Footer Column 3 (Senarai Pautan).
+ */
+function ukmtheme_get_default_footer_col3_links() {
+    return implode( "\n", array(
+        'Kementerian Pendidikan Tinggi (KPT) | https://www.mohe.gov.my',
+        'Agensi Kelayakan Malaysia (MQA) | https://www.mqa.gov.my',
+        'Portal Rasmi MyGovernment | https://www.malaysia.gov.my',
+        'Dasar Privasi & Keselamatan | /dasar-privasi | _self',
+        'Penafian & Notis Hak Cipta | /penafian | _self',
+        'Bantuan & Maklum Balas | /hubungi-kami | _self',
+    ) );
+}
+
+/**
+ * Render footer link list from Customizer textarea (Label | URL | optional target).
+ */
+function ukmtheme_render_footer_links( $raw_links ) {
+    if ( empty( $raw_links ) ) {
+        return;
+    }
+
+    $lines = preg_split( '/\r\n|\r|\n/', $raw_links );
+    $items = array();
+
+    foreach ( $lines as $line ) {
+        $line = trim( $line );
+        if ( '' === $line ) {
+            continue;
+        }
+
+        $parts  = array_map( 'trim', explode( '|', $line, 3 ) );
+        $label  = isset( $parts[0] ) ? $parts[0] : '';
+        $url    = isset( $parts[1] ) ? $parts[1] : '';
+        $target = isset( $parts[2] ) ? $parts[2] : '';
+
+        if ( '' === $label || '' === $url ) {
+            continue;
+        }
+
+        $is_relative = ( 0 === strpos( $url, '/' ) );
+        $href        = $is_relative ? home_url( $url ) : $url;
+
+        if ( '' === $target ) {
+            $target = $is_relative ? '_self' : '_blank';
+        }
+
+        $items[] = array(
+            'label'  => $label,
+            'href'   => $href,
+            'target' => $target,
+        );
+    }
+
+    if ( empty( $items ) ) {
+        return;
+    }
+
+    echo '<ul class="uk-list uk-list-collapse ukm-footer-list">';
+    foreach ( $items as $item ) {
+        $target_attr = ( '_blank' === $item['target'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        printf(
+            '<li><a href="%1$s"%2$s><span uk-icon="icon: chevron-right; ratio: 0.8" class="uk-margin-xsmall-right ukm-icon-accent"></span>%3$s</a></li>',
+            esc_url( $item['href'] ),
+            $target_attr,
+            esc_html( $item['label'] )
+        );
+    }
+    echo '</ul>';
+}
+
 function ukmtheme_customizer( $wp_customize ) {
 
 // LOGO
@@ -327,65 +412,172 @@ function ukmtheme_customizer( $wp_customize ) {
     ) );
 
 
-    // FOOTER SECTION
+    // FOOTER SECTION (3 KOLUM CUSTOMIZER - TANPA WIDGET)
     $wp_customize->add_section( 'ukmtheme_footer_widgets' , array(
-        'title'      => __( 'Footer & Hubungi Kami', 'ukmtheme' ),
-        'priority'   => 100,
+        'title'       => __( 'Footer (3 Kolum)', 'ukmtheme' ),
+        'description' => __( 'Ubah suai kandungan 3 kolum footer dan hak cipta tanpa menggunakan widget.', 'ukmtheme' ),
+        'priority'    => 100,
     ) );
     
-    // Footer widgets: three column
+    // Papar 3 Kolum Footer
     $wp_customize->add_setting( 'ukmtheme_footer_widget_basic', array(
-        'default' => 1
+        'default'           => 1,
+        'sanitize_callback' => 'absint',
     ) );
 
     $wp_customize->add_control( 'ukmtheme_footer_widget_basic', array(
-        'label'         => __( 'PAPAR 3 BLOK FOOTER', 'ukmtheme' ),
-        'description'   => __( 'Papar seksyen 3 kolum footer (widget atau preset)', 'ukmtheme' ),
+        'label'         => __( 'Papar 3 Kolum Footer', 'ukmtheme' ),
+        'description'   => __( 'Tandakan untuk memaparkan seksyen 3 kolum pada bahagian footer.', 'ukmtheme' ),
         'section'       => 'ukmtheme_footer_widgets',
         'priority'      => 10,
         'type'          => 'checkbox'
     ) );
 
-    // Alamat
+    // KOLUM 1: Tajuk
+    $wp_customize->add_setting( 'ukmtheme_footer_col1_title', array(
+        'default'           => __( 'Hubungi Kami', 'ukmtheme' ),
+        'sanitize_callback' => 'sanitize_text_field',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_footer_col1_title', array(
+        'label'         => __( 'Kolum 1: Tajuk', 'ukmtheme' ),
+        'section'       => 'ukmtheme_footer_widgets',
+        'priority'      => 15,
+        'type'          => 'text',
+    ) );
+
+    // KOLUM 1: Alamat
     $wp_customize->add_setting( 'ukmtheme_footer_address', array(
         'default'           => "Universiti Kebangsaan Malaysia\n43600 UKM Bangi, Selangor Darul Ehsan, Malaysia",
         'sanitize_callback' => 'sanitize_textarea_field',
     ) );
 
     $wp_customize->add_control( 'ukmtheme_footer_address', array(
-        'label'         => __( 'Alamat Footer', 'ukmtheme' ),
-        'description'   => __( 'Alamat untuk Kolum 1 Footer (Preset)', 'ukmtheme' ),
+        'label'         => __( 'Kolum 1: Alamat', 'ukmtheme' ),
         'section'       => 'ukmtheme_footer_widgets',
         'priority'      => 20,
         'type'          => 'textarea',
     ) );
 
-    // Telefon
+    // KOLUM 1: Telefon
     $wp_customize->add_setting( 'ukmtheme_footer_phone', array(
-        'default'           => '+603-8921 5555 / 7070',
+        'default'           => '+603-8921 5555 / XXXX',
         'sanitize_callback' => 'sanitize_text_field',
     ) );
 
     $wp_customize->add_control( 'ukmtheme_footer_phone', array(
-        'label'         => __( 'No. Telefon Footer', 'ukmtheme' ),
-        'description'   => __( 'No. telefon untuk Kolum 1 Footer', 'ukmtheme' ),
+        'label'         => __( 'Kolum 1: No. Telefon', 'ukmtheme' ),
         'section'       => 'ukmtheme_footer_widgets',
         'priority'      => 30,
         'type'          => 'text',
     ) );
 
-    // Emel
+    // KOLUM 1: Emel
     $wp_customize->add_setting( 'ukmtheme_footer_email', array(
-        'default'           => 'pendaftar@ukm.edu.my',
+        'default'           => 'username@ukm.edu.my',
         'sanitize_callback' => 'sanitize_email',
     ) );
 
     $wp_customize->add_control( 'ukmtheme_footer_email', array(
-        'label'         => __( 'Emel Rasmi Footer', 'ukmtheme' ),
-        'description'   => __( 'Alamat emel untuk Kolum 1 Footer', 'ukmtheme' ),
+        'label'         => __( 'Kolum 1: Emel Rasmi', 'ukmtheme' ),
         'section'       => 'ukmtheme_footer_widgets',
         'priority'      => 40,
         'type'          => 'email',
+    ) );
+
+    // KOLUM 1: Papar Media Sosial
+    $wp_customize->add_setting( 'ukmtheme_footer_show_social', array(
+        'default'           => 1,
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_footer_show_social', array(
+        'label'         => __( 'Kolum 1: Papar Ikon Media Sosial', 'ukmtheme' ),
+        'description'   => __( 'Pautan media sosial boleh diubah di bahagian Social Media Links.', 'ukmtheme' ),
+        'section'       => 'ukmtheme_footer_widgets',
+        'priority'      => 45,
+        'type'          => 'checkbox',
+    ) );
+
+    // KOLUM 1: Tajuk Media Sosial
+    $wp_customize->add_setting( 'ukmtheme_footer_social_title', array(
+        'default'           => __( 'Media Sosial', 'ukmtheme' ),
+        'sanitize_callback' => 'sanitize_text_field',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_footer_social_title', array(
+        'label'         => __( 'Kolum 1: Tajuk Media Sosial', 'ukmtheme' ),
+        'section'       => 'ukmtheme_footer_widgets',
+        'priority'      => 48,
+        'type'          => 'text',
+    ) );
+
+    // KOLUM 2: Tajuk
+    $wp_customize->add_setting( 'ukmtheme_footer_col2_title', array(
+        'default'           => __( 'Pautan Pantas', 'ukmtheme' ),
+        'sanitize_callback' => 'sanitize_text_field',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_footer_col2_title', array(
+        'label'         => __( 'Kolum 2: Tajuk', 'ukmtheme' ),
+        'section'       => 'ukmtheme_footer_widgets',
+        'priority'      => 50,
+        'type'          => 'text',
+    ) );
+
+    // KOLUM 2: Senarai Pautan
+    $wp_customize->add_setting( 'ukmtheme_footer_col2_links', array(
+        'default'           => ukmtheme_get_default_footer_col2_links(),
+        'sanitize_callback' => 'sanitize_textarea_field',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_footer_col2_links', array(
+        'label'         => __( 'Kolum 2: Senarai Pautan', 'ukmtheme' ),
+        'description'   => __( 'Satu pautan setiap baris. Format: Tajuk Pautan | https://url.com (Tambah | _self di hujung untuk buka dalam tab sama).', 'ukmtheme' ),
+        'section'       => 'ukmtheme_footer_widgets',
+        'priority'      => 60,
+        'type'          => 'textarea',
+    ) );
+
+    // KOLUM 3: Tajuk
+    $wp_customize->add_setting( 'ukmtheme_footer_col3_title', array(
+        'default'           => __( 'Senarai Pautan', 'ukmtheme' ),
+        'sanitize_callback' => 'sanitize_text_field',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_footer_col3_title', array(
+        'label'         => __( 'Kolum 3: Tajuk', 'ukmtheme' ),
+        'section'       => 'ukmtheme_footer_widgets',
+        'priority'      => 70,
+        'type'          => 'text',
+    ) );
+
+    // KOLUM 3: Senarai Pautan
+    $wp_customize->add_setting( 'ukmtheme_footer_col3_links', array(
+        'default'           => ukmtheme_get_default_footer_col3_links(),
+        'sanitize_callback' => 'sanitize_textarea_field',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_footer_col3_links', array(
+        'label'         => __( 'Kolum 3: Senarai Pautan', 'ukmtheme' ),
+        'description'   => __( 'Satu pautan setiap baris. Format: Tajuk Pautan | https://url.com (atau /laluan-dalaman | _self).', 'ukmtheme' ),
+        'section'       => 'ukmtheme_footer_widgets',
+        'priority'      => 80,
+        'type'          => 'textarea',
+    ) );
+
+    // SUB-FOOTER: Hak Cipta
+    $wp_customize->add_setting( 'ukmtheme_footer_copyright', array(
+        'default'           => __( 'Universiti Kebangsaan Malaysia', 'ukmtheme' ),
+        'sanitize_callback' => 'sanitize_text_field',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_footer_copyright', array(
+        'label'         => __( 'Teks Pemilik Hak Cipta', 'ukmtheme' ),
+        'description'   => __( 'Dipaparkan selepas "Hak Cipta Terpelihara © Tahun".', 'ukmtheme' ),
+        'section'       => 'ukmtheme_footer_widgets',
+        'priority'      => 90,
+        'type'          => 'text',
     ) );
 
     /**
@@ -549,6 +741,50 @@ function ukmtheme_customizer( $wp_customize ) {
         'section'     => 'ukmtheme_publication_settings',
         'type'        => 'text',
         'priority'    => 10,
+    ) );
+
+    $wp_customize->add_setting( 'ukmtheme_publication_show_price', array(
+        'default'           => 1,
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_publication_show_price', array(
+        'label'       => __( 'Papar Harga', 'ukmtheme' ),
+        'description' => __( 'Tandakan untuk memaparkan harga buku di halaman arkib & kategori penerbitan.', 'ukmtheme' ),
+        'section'     => 'ukmtheme_publication_settings',
+        'type'        => 'checkbox',
+        'priority'    => 20,
+    ) );
+
+    $wp_customize->add_setting( 'ukmtheme_publication_show_button', array(
+        'default'           => 1,
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_publication_show_button', array(
+        'label'       => __( 'Papar Butang', 'ukmtheme' ),
+        'description' => __( 'Tandakan untuk memaparkan butang tindakan pada kad buku di halaman arkib & kategori penerbitan.', 'ukmtheme' ),
+        'section'     => 'ukmtheme_publication_settings',
+        'type'        => 'checkbox',
+        'priority'    => 30,
+    ) );
+
+    $wp_customize->add_setting( 'ukmtheme_publication_title_size', array(
+        'default'           => 17,
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_publication_title_size', array(
+        'label'       => __( 'Saiz Judul Buku (px)', 'ukmtheme' ),
+        'description' => __( 'Laras saiz fon judul buku pada kad penerbitan dalam piksel (Lalai: 17px).', 'ukmtheme' ),
+        'section'     => 'ukmtheme_publication_settings',
+        'type'        => 'number',
+        'input_attrs' => array(
+            'min'  => 12,
+            'max'  => 36,
+            'step' => 1,
+        ),
+        'priority'    => 40,
     ) );
 
     /**

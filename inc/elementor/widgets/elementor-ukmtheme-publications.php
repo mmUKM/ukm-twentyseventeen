@@ -141,7 +141,21 @@ class Elementor_UKMTheme_Publications extends \Elementor\Widget_Base {
 			]
 		);
 
-		// 3. Sorok / Papar Butang
+		// 3. Sorok / Papar Harga
+		$this->add_control(
+			'show_price',
+			[
+				'label'        => esc_html__( 'Papar Harga', 'ukmtheme' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Papar', 'ukmtheme' ),
+				'label_off'    => esc_html__( 'Sorok', 'ukmtheme' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'description'  => esc_html__( 'Pilih untuk papar atau sorok harga penerbitan.', 'ukmtheme' ),
+			]
+		);
+
+		// 4. Sorok / Papar Butang
 		$this->add_control(
 			'show_button',
 			[
@@ -172,7 +186,49 @@ class Elementor_UKMTheme_Publications extends \Elementor\Widget_Base {
 		$this->end_controls_section();
 
 		// ==========================================
-		// TAB STYLE: 4. Tukar Warna Butang
+		// TAB STYLE: Gaya Judul
+		// ==========================================
+		$this->start_controls_section(
+			'section_style_title',
+			[
+				'label' => esc_html__( 'Judul', 'ukmtheme' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_responsive_control(
+			'title_size',
+			[
+				'label'      => esc_html__( 'Saiz Judul', 'ukmtheme' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', 'rem' ],
+				'range'      => [
+					'px'  => [
+						'min'  => 10,
+						'max'  => 48,
+						'step' => 1,
+					],
+					'em'  => [
+						'min'  => 0.5,
+						'max'  => 3,
+						'step' => 0.05,
+					],
+					'rem' => [
+						'min'  => 0.5,
+						'max'  => 3,
+						'step' => 0.05,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .publication-card .publication-card-title' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		// ==========================================
+		// TAB STYLE: Tukar Warna Butang
 		// ==========================================
 		$this->start_controls_section(
 			'section_style_button',
@@ -374,7 +430,7 @@ class Elementor_UKMTheme_Publications extends \Elementor\Widget_Base {
 										</a>
 									</h3>
 
-									<?php if ( ! empty( $price ) ) : ?>
+									<?php if ( 'yes' === ( $settings['show_price'] ?? 'yes' ) && ! empty( $price ) ) : ?>
 										<div class="publication-card-price uk-margin-small-bottom">
 											<span class="uk-text-bold uk-text-primary"><?php echo esc_html( $price ); ?></span>
 										</div>

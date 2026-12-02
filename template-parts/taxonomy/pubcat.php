@@ -53,6 +53,8 @@ get_header(); ?>
         $publication_query = new WP_Query( $args );
 
         if ( $publication_query->have_posts() ) :
+            $show_author = get_theme_mod( 'ukmtheme_publication_show_author', 1 );
+            $show_title  = get_theme_mod( 'ukmtheme_publication_show_title', 1 );
             $show_price  = get_theme_mod( 'ukmtheme_publication_show_price', 1 );
             $show_button = get_theme_mod( 'ukmtheme_publication_show_button', 1 );
             $title_size  = absint( get_theme_mod( 'ukmtheme_publication_title_size', 17 ) );
@@ -86,36 +88,46 @@ get_header(); ?>
                                 </a>
                             </div>
 
-                            <!-- UIKit Card Body: Tajuk, Harga & Butang Dapatkan -->
-                            <div class="uk-card-body uk-flex-1 uk-flex uk-flex-column uk-padding-small">
-                                <?php if ( ! empty( $author ) ) : ?>
-                                    <p class="uk-text-meta uk-margin-remove-top uk-margin-small-bottom uk-text-truncate" title="<?php echo esc_attr( $author ); ?>">
-                                        <span uk-icon="icon: user; ratio: 0.8"></span> <?php echo esc_html( $author ); ?>
-                                    </p>
-                                <?php endif; ?>
+                            <!-- UIKit Card Body: Penulis, Tajuk, Harga & Butang Dapatkan -->
+                            <?php
+                            $show_author_block = $show_author && ! empty( $author );
+                            $show_title_block  = (bool) $show_title;
+                            $show_price_block  = $show_price && ! empty( $price );
+                            $show_button_block = (bool) $show_button;
+                            ?>
+                            <?php if ( $show_author_block || $show_title_block || $show_price_block || $show_button_block ) : ?>
+                                <div class="uk-card-body uk-flex-1 uk-flex uk-flex-column uk-padding-small">
+                                    <?php if ( $show_author_block ) : ?>
+                                        <p class="uk-text-meta uk-margin-remove-top uk-margin-small-bottom uk-text-truncate" title="<?php echo esc_attr( $author ); ?>">
+                                            <span uk-icon="icon: user; ratio: 0.8"></span> <?php echo esc_html( $author ); ?>
+                                        </p>
+                                    <?php endif; ?>
 
-                                <h3 class="uk-card-title uk-margin-remove-top uk-margin-small-bottom publication-card-title"<?php echo $title_style; ?>>
-                                    <a class="uk-link-heading" href="<?php echo esc_url( get_permalink() ); ?>" title="<?php the_title_attribute(); ?>">
-                                        <?php the_title(); ?>
-                                    </a>
-                                </h3>
+                                    <?php if ( $show_title_block ) : ?>
+                                        <h3 class="uk-card-title uk-margin-remove-top uk-margin-small-bottom publication-card-title"<?php echo $title_style; ?>>
+                                            <a class="uk-link-heading" href="<?php echo esc_url( get_permalink() ); ?>" title="<?php the_title_attribute(); ?>">
+                                                <?php the_title(); ?>
+                                            </a>
+                                        </h3>
+                                    <?php endif; ?>
 
-                                <?php if ( $show_price && ! empty( $price ) ) : ?>
-                                    <div class="publication-card-price uk-margin-small-bottom">
-                                        <span class="uk-text-bold uk-text-primary"><?php echo esc_html( $price ); ?></span>
-                                    </div>
-                                <?php endif; ?>
+                                    <?php if ( $show_price_block ) : ?>
+                                        <div class="publication-card-price uk-margin-small-bottom">
+                                            <span class="uk-text-bold uk-text-primary"><?php echo esc_html( $price ); ?></span>
+                                        </div>
+                                    <?php endif; ?>
 
-                                <?php if ( $show_button ) : ?>
-                                    <!-- Butang Dapatkan (pautan ke halaman single publication) -->
-                                    <div class="uk-margin-auto-top uk-margin-small-top publication-card-action">
-                                        <a href="<?php echo esc_url( get_permalink() ); ?>" class="uk-button uk-button-primary uk-button-small uk-width-1-1 uk-border-rounded publication-btn-get">
-                                            <?php echo esc_html( $btn_label ); ?>
-                                            <span uk-icon="icon: arrow-right; ratio: 0.8" class="uk-margin-small-left"></span>
-                                        </a>
-                                    </div>
-                                <?php endif; ?>
-                            </div>
+                                    <?php if ( $show_button_block ) : ?>
+                                        <!-- Butang Dapatkan (pautan ke halaman single publication) -->
+                                        <div class="uk-margin-auto-top uk-margin-small-top publication-card-action">
+                                            <a href="<?php echo esc_url( get_permalink() ); ?>" class="uk-button uk-button-primary uk-button-small uk-width-1-1 uk-border-rounded publication-btn-get">
+                                                <?php echo esc_html( $btn_label ); ?>
+                                                <span uk-icon="icon: arrow-right; ratio: 0.8" class="uk-margin-small-left"></span>
+                                            </a>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
 
                         </article>
                     </div>

@@ -743,6 +743,32 @@ function ukmtheme_customizer( $wp_customize ) {
         'priority'    => 10,
     ) );
 
+    $wp_customize->add_setting( 'ukmtheme_publication_show_author', array(
+        'default'           => 1,
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_publication_show_author', array(
+        'label'       => __( 'Papar Nama Author', 'ukmtheme' ),
+        'description' => __( 'Tandakan untuk memaparkan nama author pada kad buku di halaman arkib & kategori penerbitan.', 'ukmtheme' ),
+        'section'     => 'ukmtheme_publication_settings',
+        'type'        => 'checkbox',
+        'priority'    => 15,
+    ) );
+
+    $wp_customize->add_setting( 'ukmtheme_publication_show_title', array(
+        'default'           => 1,
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_publication_show_title', array(
+        'label'       => __( 'Papar Judul Buku', 'ukmtheme' ),
+        'description' => __( 'Tandakan untuk memaparkan judul buku pada kad buku di halaman arkib & kategori penerbitan.', 'ukmtheme' ),
+        'section'     => 'ukmtheme_publication_settings',
+        'type'        => 'checkbox',
+        'priority'    => 18,
+    ) );
+
     $wp_customize->add_setting( 'ukmtheme_publication_show_price', array(
         'default'           => 1,
         'sanitize_callback' => 'absint',

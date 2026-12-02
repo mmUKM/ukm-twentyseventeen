@@ -141,7 +141,35 @@ class Elementor_UKMTheme_Publications extends \Elementor\Widget_Base {
 			]
 		);
 
-		// 3. Sorok / Papar Harga
+		// 3. Sorok / Papar Nama Author
+		$this->add_control(
+			'show_author',
+			[
+				'label'        => esc_html__( 'Papar Nama Author', 'ukmtheme' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Papar', 'ukmtheme' ),
+				'label_off'    => esc_html__( 'Sorok', 'ukmtheme' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'description'  => esc_html__( 'Pilih untuk papar atau sorok nama author penerbitan.', 'ukmtheme' ),
+			]
+		);
+
+		// 4. Sorok / Papar Judul
+		$this->add_control(
+			'show_title',
+			[
+				'label'        => esc_html__( 'Papar Judul', 'ukmtheme' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Papar', 'ukmtheme' ),
+				'label_off'    => esc_html__( 'Sorok', 'ukmtheme' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'description'  => esc_html__( 'Pilih untuk papar atau sorok judul penerbitan.', 'ukmtheme' ),
+			]
+		);
+
+		// 5. Sorok / Papar Harga
 		$this->add_control(
 			'show_price',
 			[
@@ -155,7 +183,7 @@ class Elementor_UKMTheme_Publications extends \Elementor\Widget_Base {
 			]
 		);
 
-		// 4. Sorok / Papar Butang
+		// 6. Sorok / Papar Butang
 		$this->add_control(
 			'show_button',
 			[
@@ -191,8 +219,11 @@ class Elementor_UKMTheme_Publications extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'section_style_title',
 			[
-				'label' => esc_html__( 'Judul', 'ukmtheme' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Judul', 'ukmtheme' ),
+				'tab'       => \Elementor\Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'show_title' => 'yes',
+				],
 			]
 		);
 
@@ -417,35 +448,45 @@ class Elementor_UKMTheme_Publications extends \Elementor\Widget_Base {
 								</div>
 
 								<!-- UIKit Card Body: Penulis, Tajuk, Harga & Butang Dapatkan -->
-								<div class="uk-card-body uk-flex-1 uk-flex uk-flex-column uk-padding-small">
-									<?php if ( ! empty( $author ) ) : ?>
-										<p class="uk-text-meta uk-margin-remove-top uk-margin-small-bottom uk-text-truncate" title="<?php echo esc_attr( $author ); ?>">
-											<span uk-icon="icon: user; ratio: 0.8"></span> <?php echo esc_html( $author ); ?>
-										</p>
-									<?php endif; ?>
+								<?php
+								$show_author_block = 'yes' === ( $settings['show_author'] ?? 'yes' ) && ! empty( $author );
+								$show_title_block  = 'yes' === ( $settings['show_title'] ?? 'yes' );
+								$show_price_block  = 'yes' === ( $settings['show_price'] ?? 'yes' ) && ! empty( $price );
+								$show_button_block = 'yes' === ( $settings['show_button'] ?? 'yes' );
+								?>
+								<?php if ( $show_author_block || $show_title_block || $show_price_block || $show_button_block ) : ?>
+									<div class="uk-card-body uk-flex-1 uk-flex uk-flex-column uk-padding-small">
+										<?php if ( $show_author_block ) : ?>
+											<p class="uk-text-meta uk-margin-remove-top uk-margin-small-bottom uk-text-truncate" title="<?php echo esc_attr( $author ); ?>">
+												<span uk-icon="icon: user; ratio: 0.8"></span> <?php echo esc_html( $author ); ?>
+											</p>
+										<?php endif; ?>
 
-									<h3 class="uk-card-title uk-margin-remove-top uk-margin-small-bottom publication-card-title">
-										<a class="uk-link-heading" href="<?php echo esc_url( get_permalink() ); ?>" title="<?php the_title_attribute(); ?>">
-											<?php the_title(); ?>
-										</a>
-									</h3>
+										<?php if ( $show_title_block ) : ?>
+											<h3 class="uk-card-title uk-margin-remove-top uk-margin-small-bottom publication-card-title">
+												<a class="uk-link-heading" href="<?php echo esc_url( get_permalink() ); ?>" title="<?php the_title_attribute(); ?>">
+													<?php the_title(); ?>
+												</a>
+											</h3>
+										<?php endif; ?>
 
-									<?php if ( 'yes' === ( $settings['show_price'] ?? 'yes' ) && ! empty( $price ) ) : ?>
-										<div class="publication-card-price uk-margin-small-bottom">
-											<span class="uk-text-bold uk-text-primary"><?php echo esc_html( $price ); ?></span>
-										</div>
-									<?php endif; ?>
+										<?php if ( $show_price_block ) : ?>
+											<div class="publication-card-price uk-margin-small-bottom">
+												<span class="uk-text-bold uk-text-primary"><?php echo esc_html( $price ); ?></span>
+											</div>
+										<?php endif; ?>
 
-									<!-- Butang Dapatkan (pautan ke halaman single publication) -->
-									<?php if ( 'yes' === $settings['show_button'] ) : ?>
-										<div class="uk-margin-auto-top uk-margin-small-top publication-card-action">
-											<a href="<?php echo esc_url( get_permalink() ); ?>" class="uk-button uk-button-primary uk-button-small uk-width-1-1 uk-border-rounded publication-btn-get"<?php echo ! empty( $btn_inline_style ) ? ' style="' . esc_attr( $btn_inline_style ) . '"' : ''; ?>>
-												<?php echo esc_html( $btn_label ); ?>
-												<span uk-icon="icon: arrow-right; ratio: 0.8" class="uk-margin-small-left"></span>
-											</a>
-										</div>
-									<?php endif; ?>
-								</div>
+										<!-- Butang Dapatkan (pautan ke halaman single publication) -->
+										<?php if ( $show_button_block ) : ?>
+											<div class="uk-margin-auto-top uk-margin-small-top publication-card-action">
+												<a href="<?php echo esc_url( get_permalink() ); ?>" class="uk-button uk-button-primary uk-button-small uk-width-1-1 uk-border-rounded publication-btn-get"<?php echo ! empty( $btn_inline_style ) ? ' style="' . esc_attr( $btn_inline_style ) . '"' : ''; ?>>
+													<?php echo esc_html( $btn_label ); ?>
+													<span uk-icon="icon: arrow-right; ratio: 0.8" class="uk-margin-small-left"></span>
+												</a>
+											</div>
+										<?php endif; ?>
+									</div>
+								<?php endif; ?>
 
 							</article>
 						</div>

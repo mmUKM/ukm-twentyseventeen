@@ -198,23 +198,32 @@ get_header(); ?>
                 <!-- =======================================================
                      BREADCRUMB
                      ======================================================= -->
+                <?php
+                $show_bc_archive  = get_theme_mod( 'ukmtheme_publication_breadcrumb_show_archive', 1 );
+                $show_bc_category = get_theme_mod( 'ukmtheme_publication_breadcrumb_show_category', 1 );
+                ?>
                 <ul class="uk-breadcrumb uk-margin-small-bottom">
                     <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><span uk-icon="icon: home; ratio: 0.8"></span> <?php _e( 'Home', 'ukmtheme' ); ?></a></li>
                     <?php
-                    $pub_archive_link = get_post_type_archive_link( 'publication' );
-                    $pub_obj          = get_post_type_object( 'publication' );
-                    $pub_name         = $pub_obj ? $pub_obj->labels->name : __( 'Publications', 'ukmtheme' );
-                    if ( $pub_archive_link ) : ?>
-                        <li><a href="<?php echo esc_url( $pub_archive_link ); ?>"><?php echo esc_html( $pub_name ); ?></a></li>
-                    <?php endif; ?>
-                    <?php
-                    $pub_terms = get_the_terms( get_the_ID(), 'pubcat' );
-                    if ( ! empty( $pub_terms ) && ! is_wp_error( $pub_terms ) ) :
-                        $pub_term = array_shift( $pub_terms );
-                        $pub_term_link = get_term_link( $pub_term );
-                        if ( ! is_wp_error( $pub_term_link ) ) : ?>
-                            <li><a href="<?php echo esc_url( $pub_term_link ); ?>"><?php echo esc_html( $pub_term->name ); ?></a></li>
+                    if ( $show_bc_archive ) :
+                        $pub_archive_link = get_post_type_archive_link( 'publication' );
+                        $pub_obj          = get_post_type_object( 'publication' );
+                        $pub_name         = $pub_obj ? $pub_obj->labels->name : __( 'Publications', 'ukmtheme' );
+                        if ( $pub_archive_link ) : ?>
+                            <li><a href="<?php echo esc_url( $pub_archive_link ); ?>"><?php echo esc_html( $pub_name ); ?></a></li>
                         <?php endif;
+                    endif;
+                    ?>
+                    <?php
+                    if ( $show_bc_category ) :
+                        $pub_terms = get_the_terms( get_the_ID(), 'pubcat' );
+                        if ( ! empty( $pub_terms ) && ! is_wp_error( $pub_terms ) ) :
+                            $pub_term = array_shift( $pub_terms );
+                            $pub_term_link = get_term_link( $pub_term );
+                            if ( ! is_wp_error( $pub_term_link ) ) : ?>
+                                <li><a href="<?php echo esc_url( $pub_term_link ); ?>"><?php echo esc_html( $pub_term->name ); ?></a></li>
+                            <?php endif;
+                        endif;
                     endif;
                     ?>
                     <li><span><?php the_title(); ?></span></li>

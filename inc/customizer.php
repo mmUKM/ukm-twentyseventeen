@@ -813,6 +813,32 @@ function ukmtheme_customizer( $wp_customize ) {
         'priority'    => 40,
     ) );
 
+    $wp_customize->add_setting( 'ukmtheme_publication_breadcrumb_show_archive', array(
+        'default'           => 1,
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_publication_breadcrumb_show_archive', array(
+        'label'       => __( 'Papar Breadcrumb: Arkib Penerbitan', 'ukmtheme' ),
+        'description' => __( 'Tandakan untuk memaparkan pautan arkib penerbitan pada breadcrumb di halaman tunggal penerbitan.', 'ukmtheme' ),
+        'section'     => 'ukmtheme_publication_settings',
+        'type'        => 'checkbox',
+        'priority'    => 50,
+    ) );
+
+    $wp_customize->add_setting( 'ukmtheme_publication_breadcrumb_show_category', array(
+        'default'           => 1,
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'ukmtheme_publication_breadcrumb_show_category', array(
+        'label'       => __( 'Papar Breadcrumb: Kategori Penerbitan', 'ukmtheme' ),
+        'description' => __( 'Tandakan untuk memaparkan pautan kategori penerbitan pada breadcrumb di halaman tunggal penerbitan.', 'ukmtheme' ),
+        'section'     => 'ukmtheme_publication_settings',
+        'type'        => 'checkbox',
+        'priority'    => 60,
+    ) );
+
     /**
      * Remove default customize setting
      * Title, Frontpage, navigation, header image.

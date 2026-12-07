@@ -4,7 +4,7 @@ Tags: ukm, hybrid-theme, block-editor, full-site-editing, custom-post-types, uik
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 8.0
-Stable tag: 2026.1202
+Stable tag: 2026.1207
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ Tema menyediakan beberapa kawasan widget dinamik:
 * **Footer (Kolum 1, 2, 3)**: Alamat, pautan pantas, dan senarai pautan rujukan.
 
 == Changelog ==
+
+= 2026.1207 =
+* Penambahan kawalan paparan breadcrumb arkib penerbitan (`ukmtheme_publication_breadcrumb_show_archive`) dan kategori penerbitan (`ukmtheme_publication_breadcrumb_show_category`) pada Customizer (`inc/customizer.php`) serta templat halaman tunggal penerbitan (`template-parts/single/publication.php`).
 
 = 2026.1202 =
 * Penambahan kawalan paparan nama author (`show_author`) dan judul (`show_title`) pada Customizer (`inc/customizer.php`), widget Elementor UKM Penerbitan (`inc/elementor/widgets/elementor-ukmtheme-publications.php`), serta templat arkib dan taksonomi penerbitan (`template-parts/archive/publication.php`, `template-parts/taxonomy/pubcat.php`).
